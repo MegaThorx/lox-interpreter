@@ -2,6 +2,13 @@
 import {useState} from "react";
 import * as wasm from "lox-wasm";
 import examples from "../examples.json";
+import {Button} from "@/components/ui/button.tsx";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 enum MessageType {
   Print,
@@ -42,15 +49,20 @@ function LoxPlayground() {
   return <div className="flex flex-col w-full p-4 h-screen">
     <div className="flex pb-4">
       <div className="flex flex-row gap-4">
-        <button className="btn btn-primary" onClick={() => runCode()}>Run</button>
-        <select defaultValue={examples[0].name} className="select" onChange={(event) => setCode(examples.find((example) => example.name === event.target.value)?.code ?? "")}>
-          {examples.map((example) => {
-            return <option key={example.name} value={example.name}>{example.name}</option>;
-          })}
-        </select>
+        <Button onClick={() => runCode()}>Run</Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline">Load example</Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56" align="start">
+            {examples.map((example) => {
+              return <DropdownMenuItem key={example.name} onClick={() => setCode(example.code)}>{example.name}</DropdownMenuItem>;
+            })}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </div>
-    <div className="grid grid-cols-2 gap-4 w-full h-full">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full h-full">
       <div className="flex flex-col w-full h-full">
         <h2 className="mb-4 text-2xl">Code</h2>
         <LoxEditor value={code} onChange={(newCode) => setCode(newCode ?? "")} />

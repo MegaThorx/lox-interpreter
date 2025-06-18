@@ -1,5 +1,3 @@
-mod utils;
-
 use lox_syntax::tokenizer::Scanner;
 use wasm_bindgen::prelude::*;
 use js_sys::Function;
